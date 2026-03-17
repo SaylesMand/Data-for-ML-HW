@@ -1,0 +1,9 @@
+AI Dataset Finder with Human Approval.json
+.env
+credentials
+data
+logs
+.vscode
+.venv
+__pycache__
+n8n
