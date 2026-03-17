@@ -2,14 +2,32 @@ import os
 import subprocess
 import json
 import uuid
+import sys
 import shutil
 from langchain_core.messages import SystemMessage, HumanMessage
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from agents.state import AgentState, sanitize_filename
 from utils.logger import get_logger
 
 logger = get_logger("collector_node")
-llm = ChatMistralAI(model="codestral-latest", temperature=0)
+
+primary_llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    temperature=0,
+    max_retries=1,
+    max_tokens=8192,
+    timeout=80,
+)
+
+fallback_llm = ChatGroq(
+    model="moonshotai/kimi-k2-instruct",
+    temperature=0,
+    max_retries=1,
+    max_tokens=8192,
+    timeout=80,
+)
+
+llm = primary_llm.with_fallbacks([fallback_llm])
 
 
 def collector_node(state: AgentState):
@@ -33,21 +51,24 @@ def collector_node(state: AgentState):
 
     logger.info(f"[INFO]: [{safe_name}] Начало сбора данных. Попытка {retries + 1}/3.")
 
-    system_prompt = f"""Ты AI-разработчик. Твоя задача - написать надежный Python-скрипт для сбора данных.
+    system_prompt = f"""Ты AI-разработчик. Твоя задача - написать максимально отказоустойчивый Python-скрипт для сбора данных.
     Источник: {json.dumps(source, ensure_ascii=False)}
     Путь для сохранения результата: {output_file_path}
     
-    ТРЕБОВАНИЯ:
-    1. ФОРМАТ ВЫВОДА: Итоговые данные должны быть сохранены в файл `{output_file_path}` СТРОГО в формате списка словарей (JSON массив).
-    2. ИЗОБРАЖЕНИЯ/АУДИО: Если датасет содержит медиафайлы, программно создай папку (например, `os.makedirs('data/raw/media', exist_ok=True)`) и сохраняй их туда. В итоговый JSON записывай только локальные пути к файлам и их метки (labels). Бинарные данные в JSON писать ЗАПРЕЩЕНО!
-    3. ЛИМИТ РАЗМЕРА: Обязательно проверяй размер датасета до скачивания. Если он весит больше 300MB, НЕ скачивай его. Просто сохрани в `{output_file_path}` JSON с одним элементом: [{{"is_large_link_only": True, "url": "ссылка_на_датасет", "name": "{source_name}"}}].
-    4. ЗАВИСИМОСТИ: Если нужны внешние библиотеки (кроме встроенных, pandas, playwright, datasets, kaggle), ОБЯЗАТЕЛЬНО укажи их на первой строке кода: `# REQUIREMENTS: lib1 lib2`
-    5. ПАРСИНГ: Если используешь веб-парсинг, применяй `playwright.sync_api` (headless=True). Обязательно закрывай браузер корректно (лучше всего использовать менеджер контекста `with sync_playwright() as p:`).
-    6. KAGGLE: Если источник с Kaggle, используй библиотеку `kaggle` (авторизация уже настроена через KAGGLE_API_TOKEN).
-       - ВАЖНО: Для проверки размера используй `kaggle.api.dataset_view('owner/dataset-name').totalBytes`. Не придумывай атрибуты вроде .size!
-       - Если размер <= 300MB, скачай архив, распакуй его, прочитай содержимое (например, CSV через pandas) и ОБЯЗАТЕЛЬНО пересохрани нужные данные в финальный JSON `{output_file_path}`.
+    СТРОГИЕ ТРЕБОВАНИЯ К ЛОГИКЕ:
+    1. АНАЛИЗ ИСТОЧНИКА: Перед написанием кода проанализируй URL и тип источника. 
+       - Если это прямая ссылка на файл (raw .csv, .zip, .json), используй `requests`.
+       - Если это известная платформа для размещения датасетов, у которой есть своя официальная Python-библиотека (например, библиотека `datasets` для HuggingFace или `kaggle` для Kaggle), КАТЕГОРИЧЕСКИ ЗАПРЕЩАЕТСЯ делать прямые HTTP-запросы. Ты обязан использовать их официальную библиотеку.
+       - Если это веб-страница без API, используй методы веб-скрапинга.
+    2. ДИНАМИЧЕСКИЙ ПОИСК: Если ты скачиваешь и распаковываешь архив (ZIP/TAR), ЗАПРЕЩЕНО хардкодить пути к файлам внутри него. Используй `glob.glob(os.path.join(temp_dir, "**/*.csv"), recursive=True)`.
+    3. ЛОГИРОВАНИЕ: Добавляй `print()` на каждом критическом этапе: "Файл скачан", "Архив распакован", "Найдены файлы", "Прочитано строк: X". 
+    4. ФОРМАТ ВЫВОДА: Итоговые данные должны быть сохранены в `{output_file_path}` СТРОГО в формате JSON-массива (список словарей). 
+    5. ЛИМИТ РАЗМЕРА: Для прямых ссылок проверяй `Content-Length`. Если > 300MB, сохрани заглушку: [{{"is_large_link_only": True, "url": "ссылка", "name": "{source_name}"}}]. Для Kaggle используй try/except: при 403 ошибке сохраняй такую же заглушку.
+    6. ЗАВИСИМОСТИ: В первой строке скрипта перечисли ТОЛЬКО те сторонние библиотеки, которые ты решил использовать для этого конкретного источника.
+       Формат: `# REQUIREMENTS: lib_name1 lib_name2`
+    7. ЗАЩИТА ОТ МУСОРА: Если ты скачиваешь данные через `requests` (особенно JSON API), ОБЯЗАТЕЛЬНО проверяй структуру ответа перед сохранением (например, через `response.json()`). Если в ответ пришел HTML (текст начинается с <!DOCTYPE или <html), НЕ СОХРАНЯЙ его. Сгенерируй пустой JSON `[]` или выбрось исключение `raise ValueError("Получен HTML вместо данных")`.
     
-    ВЕРНИ СТРОГО ТОЛЬКО КОД. Без приветствий, пояснений и markdown-блоков (```python).
+    ВЕРНИ СТРОГО ТОЛЬКО КОД. Без приветствий и markdown-блоков.
     """
 
     messages = [SystemMessage(content=system_prompt)]
@@ -71,14 +92,23 @@ def collector_node(state: AgentState):
     env = os.environ.copy()
     first_line = script_content.split("\n")[0].strip()
     if first_line.startswith("# REQUIREMENTS:"):
-        libs = first_line.replace("# REQUIREMENTS:", "").strip().split()
+        raw_libs = first_line.replace("# REQUIREMENTS:", "").strip().split()
+        
+        stdlib_names = sys.stdlib_module_names if hasattr(sys, "stdlib_module_names") else {'json', 'os', 'sys', 'time', 'datetime', 're', 'math', 'io'}
+        libs = [lib for lib in raw_libs if lib not in stdlib_names]
+
         if libs:
             logger.info(f"[INFO]: Установка временных зависимостей: {libs}")
             os.makedirs(temp_libs_dir, exist_ok=True)
-            subprocess.run(
+            pip_result = subprocess.run(
                 ["python", "-m", "pip", "install", "--target", temp_libs_dir] + libs,
                 capture_output=True,
+                text=True
             )
+            
+            if pip_result.returncode != 0:
+                 logger.warning(f"[WARNING]: Ошибка pip install. STDERR: {pip_result.stderr}")
+            
             env["PYTHONPATH"] = temp_libs_dir + os.pathsep + env.get("PYTHONPATH", "")
 
     logger.debug(f"[DEBUG]: [{safe_name}] Запуск subprocess для {script_path}...")
@@ -108,9 +138,8 @@ def collector_node(state: AgentState):
                 f"Скрипт выполнился, но файл {output_file_path} не был создан."
             )
 
-        current_raw = state.get("raw_datasets", [])
         return {
-            "raw_datasets": current_raw + [output_file_path],
+            "raw_datasets": [output_file_path],
             "current_error": None,
             "current_retries": retries,
         }
@@ -129,7 +158,6 @@ def collector_node(state: AgentState):
         return {"current_error": error_msg, "current_retries": retries + 1}
 
     finally:
-        # Убираем за собой скрипт и временные зависимости
         if os.path.exists(script_path):
             os.remove(script_path)
         if os.path.exists(temp_libs_dir):

@@ -1,12 +1,20 @@
 import pandas as pd
 from datetime import datetime
 from langchain_core.messages import SystemMessage
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from agents.state import AgentState
 from utils.logger import get_logger
 
 logger = get_logger("standardizer_node")
-llm = ChatMistralAI(model="codestral-latest", temperature=0)
+
+primary_llm = ChatGroq(
+    model="llama-3.3-70b-versatile", temperature=0, max_retries=1, max_tokens=8192
+)
+
+fallback_llm = ChatGroq(model="moonshotai/kimi-k2-instruct", temperature=0, max_retries=1, max_tokens=8192)
+
+llm = primary_llm.with_fallbacks([fallback_llm])
+
 
 def standardizer_node(state: AgentState):
     """
@@ -19,7 +27,7 @@ def standardizer_node(state: AgentState):
     if not raw_datasets or not source:
         logger.warning("[WARNING]: Нет данных или источника для стандартизации.")
         return {"current_source": None}
-    
+
     latest_raw_path = raw_datasets[-1]
     logger.info(f"[INFO]: Начало стандартизации датасета: {latest_raw_path}")
 
@@ -30,7 +38,7 @@ def standardizer_node(state: AgentState):
     except Exception as e:
         logger.error(f"[ERROR]: Ошибка чтения сырого датасета {latest_raw_path}: {e}")
         return {"current_source": None}
-    
+
     columns = list(df.columns)
     sample_data = df.head(2).to_dict(orient="records")
     source_name = source.get("name", "unknown_source")
@@ -70,18 +78,22 @@ def standardizer_node(state: AgentState):
         required_meta = {"source", "collected_at"}
         if not required_meta.issubset(set(standardized_df.columns)):
             missing = required_meta - set(standardized_df.columns)
-            raise ValueError(f"После стандартизации отсутствуют системные колонки: {missing}")
-            
-        logger.info(f"[INFO]: Стандартизация успешно завершена. Итоговые колонки: {list(standardized_df.columns)}. Размер: {standardized_df.shape}")
-        
-        current_standardized = state.get("standardized_datasets", [])
+            raise ValueError(
+                f"После стандартизации отсутствуют системные колонки: {missing}"
+            )
+
+        logger.info(
+            f"[INFO]: Стандартизация успешно завершена. Итоговые колонки: {list(standardized_df.columns)}. Размер: {standardized_df.shape}"
+        )
+
         return {
-            "standardized_datasets": current_standardized + [standardized_df],
-            "current_source": None, 
-            "current_error": None
+            "standardized_datasets": [standardized_df],
+            "current_source": None,
+            "current_error": None,
         }
-        
+
     except Exception as e:
-        logger.error(f"[ERROR]: Ошибка при выполнении кода стандартизации:\nКод:\n{script_content}\nОшибка: {e}")
+        logger.error(
+            f"[ERROR]: Ошибка при выполнении кода стандартизации:\nКод:\n{script_content}\nОшибка: {e}"
+        )
         return {"current_source": None}
-    

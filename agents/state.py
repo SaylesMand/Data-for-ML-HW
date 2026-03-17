@@ -1,4 +1,5 @@
 import re
+import operator
 import pandas as pd
 from typing import TypedDict, List, Annotated, Optional
 from langgraph.graph.message import add_messages
@@ -6,17 +7,16 @@ from utils.logger import get_logger
 
 logger = get_logger("state_router")
 
-
 class AgentState(TypedDict):
     """
     Структура состояния графа LangGraph.
     Хранит глобальный контекст задачи и локальный контекст текущего узла.
     """
-
     user_query: str
     sources_to_process: List[dict]
-    raw_datasets: List[str]
-    standardized_datasets: List[pd.DataFrame]
+    
+    raw_datasets: Annotated[List[str], operator.add]
+    standardized_datasets: Annotated[List[pd.DataFrame], operator.add]
 
     messages: Annotated[list, add_messages]
 

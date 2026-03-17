@@ -1,12 +1,17 @@
 import os
+import glob
 import nbformat as nbf
 from langchain_core.messages import SystemMessage
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from agents.state import AgentState, sanitize_filename
 from utils.logger import get_logger
 
 logger = get_logger("eda_node")
-llm = ChatMistralAI(model="mistral-large-latest", temperature=0.2)
+
+primary_llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.2, max_retries=1, max_tokens=8192)
+fallback_llm = ChatGroq(model="moonshotai/kimi-k2-instruct", temperature=0.2, max_retries=1, max_tokens=8192)
+
+llm = primary_llm.with_fallbacks([fallback_llm])
 
 def eda_node(state: AgentState):
     """
@@ -49,10 +54,17 @@ warnings.filterwarnings('ignore')
         )
         source_name = sanitize_filename(raw_source_name)
         
-        csv_path = f"raw/collected_{source_name}.csv" 
+        search_pattern = os.path.join(run_dir, f"raw/collected_{source_name}.*")
+        matching_files = glob.glob(search_pattern)
+        
+        if not matching_files:
+            logger.warning(f"[WARNING]: Файл датасета {source_name} не найден на диске. Пропуск EDA для него.")
+            continue
+            
+        actual_path = matching_files[0]
+        rel_path = f"raw/{os.path.basename(actual_path)}"
         
         cells.append(nbf.v4.new_markdown_cell(f"--- \n## Анализ датасета: `{source_name}`"))
-        cells.append(nbf.v4.new_code_cell(f"df = pd.read_csv('{csv_path}')\ndisplay(df.head(3))\ndf.info()"))
 
         columns = list(df.columns)
         sample_data = df.head(3).to_dict(orient="records") 
@@ -60,19 +72,21 @@ warnings.filterwarnings('ignore')
         prompt = f"""Ты Senior Data Scientist.
         Пользователь собирает данные для решения ML-задачи: "{user_query}"
         Ты анализируешь датасет "{source_name}".
+        Путь к файлу: '{rel_path}'
         Колонки: {columns}
         Пример данных: {sample_data}
         
-        Твоя задача — написать Python код (pandas, matplotlib, seaborn) для проведения EDA.
+        Твоя задача — написать Python код (pandas, matplotlib, seaborn) для загрузки данных и проведения EDA.
         Ориентируйся на исходную задачу пользователя! Например:
         - Если это предсказание цены (регрессия), построй гистограмму целевой переменной, boxplots цен по категориям и тепловую карту корреляций (только для числовых колонок).
         - Если это классификация или NLP, посмотри распределение классов или длину текста.
         - Найди пропуски и выведи их количество, если они есть.
         
         ВАЖНО:
-        1. Данные УЖЕ загружены в переменную `df`. Не пиши код для загрузки файлов, сразу работай с переменной `df`.
-        2. Перед выводом тепловой карты корреляций (heatmap), обязательно выбери только числовые колонки: `numeric_df = df.select_dtypes(include='number')`.
-        3. Верни СТРОГО только код на Python. Никаких комментариев типа "Вот твой код" и markdown-разметки (```python).
+        1. Сначала напиши код для загрузки файла '{rel_path}' в переменную `df`. Самостоятельно выбери нужный метод (`pd.read_csv`, `pd.read_parquet`, `pd.read_json` и т.д.) исходя из расширения файла. 
+        2. После загрузки выведи `display(df.head(3))` и `df.info()`.
+        3. Перед выводом тепловой карты корреляций (heatmap), обязательно выбери только числовые колонки: `numeric_df = df.select_dtypes(include='number')`.
+        4. Верни СТРОГО только код на Python. Никаких комментариев типа "Вот твой код" и markdown-разметки (```python).
         """
         
         logger.debug(f"[DEBUG]: Запрос к LLM на генерацию EDA для {source_name}...")

@@ -1,13 +1,21 @@
-import os
 import json
+import os
+import re
 from langchain_core.messages import SystemMessage
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from agents.state import AgentState, sanitize_filename
 from utils.logger import get_logger
 from utils.gdrive_api import upload_to_gdrive
 
 logger = get_logger("exporter_node")
-llm = ChatMistralAI(model="mistral-large-latest", temperature=0)
+primary_llm = ChatGroq(
+    model="qwen/qwen3-32b", temperature=0.2, max_retries=1, max_tokens=8192
+)
+fallback_llm = ChatGroq(
+    model="moonshotai/kimi-k2-instruct", temperature=0.2, max_retries=1, max_tokens=8192
+)
+
+llm = primary_llm.with_fallbacks([fallback_llm])
 
 
 def exporter_node(state: AgentState):
@@ -38,7 +46,7 @@ def exporter_node(state: AgentState):
             if "source" in df.columns and not df.empty
             else f"dataset_{i}"
         )
-        
+
         source_name = sanitize_filename(raw_source_name)
 
         if "is_large_link_only" in df.columns:
@@ -77,19 +85,20 @@ def exporter_node(state: AgentState):
         local_scope = {"df": df}
         try:
             exec(script_content, {}, local_scope)
-            if "saved_path" in local_scope:
-                saved_files.append(local_scope["saved_path"])
+            saved_path = local_scope.get("saved_path")
+
+            if saved_path:
+                saved_files.append(saved_path)
+                format_chosen = os.path.splitext(saved_path)[1].replace(".", "")
+            else:
+                format_chosen = "unknown"
 
             dataset_summaries.append(
                 {
                     "source": source_name,
                     "rows": len(df),
                     "columns": list(df.columns),
-                    "format_chosen": (
-                        script_content.split(".")[1].split("(")[0]
-                        if "." in script_content
-                        else "unknown"
-                    ),
+                    "format_chosen": format_chosen,
                 }
             )
         except Exception as e:
@@ -144,6 +153,7 @@ def exporter_node(state: AgentState):
 
     messages = [SystemMessage(content=readme_prompt)]
     readme_content = llm.invoke(messages).content.strip()
+    readme_content = re.sub(r'<think>.*?</think>', '', readme_content, flags=re.DOTALL).strip()
     readme_path = f"{run_dir}/raw/README.md"
 
     with open(readme_path, "w", encoding="utf-8") as f:
@@ -154,13 +164,15 @@ def exporter_node(state: AgentState):
     logger.info(f"[INFO]: Экспорт завершен. Файлы: {saved_files}")
 
     target_folder_id = os.getenv("FOLDER_ID")
-    
-    if not target_folder_id:
-        logger.warning("[WARNING]: FOLDER_ID не найден в .env. Файлы будут загружены в корень Диска.")
 
-    gdrive_links = upload_to_gdrive(saved_files, folder_id=target_folder_id)
-    
-    logger.info("[INFO]: Подготовка к выгрузке на Google Диск завершена.")
-    logger.info(f"[INFO]: Ссылки на загруженные файлы:\n{gdrive_links}")
+    if not target_folder_id:
+        logger.warning(
+            "[WARNING]: FOLDER_ID не найден в .env. Файлы будут загружены в корень Диска."
+        )
+
+    # gdrive_links = upload_to_gdrive(saved_files, folder_id=target_folder_id)
+
+    # logger.info("[INFO]: Подготовка к выгрузке на Google Диск завершена.")
+    # logger.info(f"[INFO]: Ссылки на загруженные файлы:\n{gdrive_links}")
 
     return {}

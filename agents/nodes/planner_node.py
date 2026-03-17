@@ -1,6 +1,7 @@
 import json
+import os
 from langchain_core.messages import SystemMessage, HumanMessage
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from langgraph.prebuilt import ToolNode
 from agents.state import AgentState
 from tools.search import get_search_tool
@@ -8,7 +9,11 @@ from utils.logger import get_logger
 
 logger = get_logger("planner_node")
 
-llm = ChatMistralAI(model="mistral-large-latest", temperature=0)
+primary_llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0, max_retries=1, max_tokens=8192, timeout=80)
+fallback_llm = ChatGroq(model="qwen3-32b", temperature=0, max_retries=1, max_tokens=8192, timeout=80)
+
+llm = primary_llm.with_fallbacks([fallback_llm])
+
 search_tool = get_search_tool()
 llm_with_tools = llm.bind_tools([search_tool])
 
@@ -22,6 +27,7 @@ def planner_node(state: AgentState):
     """
     query = state.get("user_query")
     sources = state.get("sources_to_process", [])
+    standardized = state.get("standardized_datasets", []) # <-- Извлекаем готовые датасеты
 
     if sources:
         current = sources.pop(0)
@@ -35,16 +41,23 @@ def planner_node(state: AgentState):
             "current_error": None,
         }
 
+    max_datasets = int(os.getenv("MAX_DATASETS"))
+    if len(standardized) >= max_datasets:
+        logger.info(f"[INFO]: Достигнут лимит собранных датасетов ({len(standardized)}). Переход к экспорту.")
+        return {
+            "current_source": None
+        }
+
     logger.info("[INFO]: Очередь источников пуста. Запускаю поиск новых данных.")
+
     system_prompt = """Ты AI-исследователь данных. Твоя задача - найти открытые датасеты (Kaggle, HuggingFace, API или сайты для скрапинга) по запросу пользователя.
-    Используй инструмент поиска. Если результаты поиска недостаточны, вызови поиск снова с другим запросом.
-    Когда найдешь 2-3 хороших источника, верни СТРОГО валидный JSON - список словарей.
+    Используй инструмент поиска МАКСИМУМ 1-2 раза. Как только получишь релевантные ссылки, НЕМЕДЛЕННО остановись.
+    Верни СТРОГО валидный JSON - список словарей (выбери 2-3 лучших источника из найденных).
     Пример:
     [
-      {"type": "hf_dataset", "name": "imdb", "url": "https://huggingface.co/datasets/imdb"},
-      {"type": "scrape", "name": "amazon_reviews", "url": "https://amazon.com/..."}
+      {"type": "hf_dataset", "name": "imdb", "url": "https://huggingface.co/datasets/imdb"}
     ]
-    Не пиши никаких пояснений, только JSON. НЕ ИСПОЛЬЗУЙ markdown-теги ```json."""
+    КРИТИЧЕСКОЕ ПРАВИЛО: Итоговый JSON должен быть написан ОБЫЧНЫМ ТЕКСТОМ в твоем ответе (в поле content). КАТЕГОРИЧЕСКИ ЗАПРЕЩАЕТСЯ вызывать инструменты (например, выдуманный инструмент 'json') для возврата результата! Не пиши никаких пояснений, только текст JSON."""
 
     invoke_messages = [
         SystemMessage(content=system_prompt),
@@ -55,9 +68,50 @@ def planner_node(state: AgentState):
     parse_attempts = 0
     new_sources = []
 
+    max_tool_calls = 5
+    tool_attempts = 0
+
     while True:
+        if tool_attempts >= max_tool_calls:
+            logger.error(
+                f"[ERROR]: Превышен лимит вызовов поиска ({max_tool_calls}). Прерывание."
+            )
+            return {"current_source": None}
+
+        if tool_attempts == 2:
+            logger.info(
+                "[INFO]: Принудительно заставляем модель выдать ответ после 2 поисков."
+            )
+            invoke_messages.append(
+                SystemMessage(
+                    content="ХВАТИТ ИСКАТЬ. Опираясь на уже найденные данные, немедленно верни JSON-ответ ОБЫЧНЫМ ТЕКСТОМ. Больше не вызывай никакие инструменты!"
+                )
+            )
+
         logger.debug("[DEBUG]: Отправка запроса к LLM...")
-        response = llm_with_tools.invoke(invoke_messages)
+
+        try:
+            response = llm_with_tools.invoke(invoke_messages)
+        except Exception as e:
+            error_str = str(e)
+            if (
+                "tool" in error_str.lower()
+                or "json" in error_str.lower()
+                or "400" in error_str
+            ):
+                logger.warning(
+                    "[WARNING]: LLM попыталась вызвать выдуманный инструмент. Блокируем ошибку и отправляем корректировку."
+                )
+                invoke_messages.append(
+                    HumanMessage(
+                        content="Системная ошибка API: ты попытался вызвать несуществующий инструмент для вывода JSON. Это ЗАПРЕЩЕНО. Пожалуйста, выведи итоговый массив JSON просто как обычный текст в своем ответе."
+                    )
+                )
+                continue
+            else:
+                # Если это ошибка сети или лимита токенов - пробрасываем дальше
+                raise e
+
         invoke_messages.append(response)
 
         if not response.tool_calls:
@@ -87,13 +141,16 @@ def planner_node(state: AgentState):
 
                 if not response.content.strip():
                     invoke_messages.pop()
-                    
+
                 correction_msg = f"Твой прошлый ответ не является валидным JSON. Ошибка: {e}. Верни СТРОГО чистый JSON-массив, начинающийся со скобки '[', без символов вроде '>' в начале."
                 invoke_messages.append(HumanMessage(content=correction_msg))
                 continue
 
+        tool_attempts += 1
         tool_names = [tc["name"] for tc in response.tool_calls]
-        logger.info(f"[INFO]: LLM вызывает инструменты: {tool_names}")
+        logger.info(
+            f"[INFO]: LLM вызывает инструменты ({tool_attempts}/{max_tool_calls}): {tool_names}"
+        )
 
         tool_results = tool_node.invoke({"messages": [response]})
         invoke_messages.extend(tool_results["messages"])

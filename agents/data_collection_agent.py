@@ -2,13 +2,12 @@ import os
 import yaml
 import pandas as pd
 from typing import List
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from langchain_core.messages import SystemMessage, HumanMessage
 from agents.graph import build_data_collection_graph
 from utils.logger import get_logger
 
 logger = get_logger("agent_init")
-
 
 class DataCollectionAgent:
     def __init__(self, config_path: str = "config.yaml", user_query: str = None, run_dir: str = "data/runs/default"):
@@ -21,11 +20,13 @@ class DataCollectionAgent:
         if os.path.exists(self.config_path):
             with open(self.config_path, "r", encoding="utf-8") as f:
                 config = yaml.safe_load(f)
-                if config:
+                if config and isinstance(config, dict):
                     logger.info(
                         f"[INFO]: Конфигурация успешно загружена из {self.config_path}"
                     )
                     return config
+                else:
+                    logger.warning("[WARNING]: Существующий config.yaml поврежден или имеет неверный формат. Будет сгенерирован новый.")
 
         if not user_query:
             raise ValueError(
@@ -33,10 +34,13 @@ class DataCollectionAgent:
             )
 
         logger.warning(
-            f"[WARNING]: {self.config_path} не найден. Запуск генерации конфигурации..."
+            f"[WARNING]: {self.config_path} не найден или поврежден. Запуск генерации конфигурации..."
         )
 
-        llm = ChatMistralAI(model="mistral-large-latest", temperature=0)
+        primary_llm = ChatGroq(model="qwen/qwen3-32b", temperature=0.2, max_retries=1)
+        fallback_llm = ChatGroq(model="moonshotai/kimi-k2-instruct", temperature=0.2, max_retries=1)
+
+        llm = primary_llm.with_fallbacks([fallback_llm])
 
         system_prompt = """Ты AI-ассистент архитектора данных. Твоя задача - сгенерировать стартовый файл config.yaml.
         
@@ -62,6 +66,9 @@ class DataCollectionAgent:
 
         try:
             config_data = yaml.safe_load(yaml_content)
+            
+            if not isinstance(config_data, dict):
+                raise ValueError("Распарсенный YAML не является словарем.")
 
             with open(self.config_path, "w", encoding="utf-8") as f:
                 yaml.dump(config_data, f, allow_unicode=True, sort_keys=False)
@@ -71,9 +78,9 @@ class DataCollectionAgent:
             )
             return config_data
 
-        except yaml.YAMLError as e:
+        except (yaml.YAMLError, ValueError) as e:
             logger.error(
-                f"[ERROR]: LLM вернула невалидный YAML: {e}\nОтвет модели:\n{yaml_content}"
+                f"[ERROR]: Ошибка при обработке YAML от LLM: {e}\nОтвет модели:\n{yaml_content}"
             )
             fallback_config = {"task_description": user_query, "sources": []}
             
@@ -104,7 +111,9 @@ class DataCollectionAgent:
 
         print("Запуск агента сбора данных. Следите за логами в logs/agent.log...")
 
-        final_state = self.graph.invoke(initial_state)
+        config = {"recursion_limit": 150}
+        
+        final_state = self.graph.invoke(initial_state, config=config)
 
         all_datasets = final_state.get("standardized_datasets", [])
 

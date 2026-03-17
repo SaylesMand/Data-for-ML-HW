@@ -10,9 +10,9 @@ from agents.data_collection_agent import DataCollectionAgent
 logger = get_logger("main")
 
 if __name__ == "__main__":
-    if not os.getenv("MISTRAL_API_KEY"):
+    if not os.getenv("GROQ_API_KEY"):
         logger.error(
-            "[ERROR]: MISTRAL_API_KEY не найден. Убедитесь, что файл .env существует и заполнен."
+            "[ERROR]: GROQ_API_KEY не найден. Убедитесь, что файл .env существует и заполнен."
         )
         exit(1)
 

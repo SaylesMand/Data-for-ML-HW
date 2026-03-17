@@ -1,7 +1,8 @@
 AI Dataset Finder with Human Approval.json
 .env
 credentials
-data
+tmp
+temp
 logs
 .vscode
 .venv
