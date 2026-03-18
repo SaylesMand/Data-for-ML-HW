@@ -41,7 +41,7 @@ def planner_node(state: AgentState):
             "current_error": None,
         }
 
-    max_datasets = int(os.getenv("MAX_DATASETS"))
+    max_datasets = int(os.getenv("MAX_DATASETS", "3"))
     if len(standardized) >= max_datasets:
         logger.info(f"[INFO]: Достигнут лимит собранных датасетов ({len(standardized)}). Переход к экспорту.")
         return {
