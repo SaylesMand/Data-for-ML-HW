@@ -1,0 +1,23 @@
+# Data Manipulation and Analysis
+pandas
+numpy
+
+# Data Visualization
+matplotlib
+seaborn
+
+# Data Collection
+requests
+kaggle
+datasets
+
+# Configuration and Environment
+pyyaml
+python-dotenv
+
+# Notebook Support
+notebook
+ipykernel
+
+beautifulsoup4
+tabulate

@@ -1,0 +1,51 @@
+model,year,price,mileage,fuel_type,transmission,source,collected_at,brand,engine,auto_label,confidence
+SL-Class SL550 Roadster,2009,27000.0,60100.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,382.0HP 5.5L 8 Cylinder Engine Gasoline Fuel,Standard,0.8
+1500 Classic SLT,2021,35113.0,32092.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,RAM,3.6L V6 24V MPFI DOHC,Premium,0.65
+Civic Sport,2022,24500.0,25420.0,Gasoline,cvt transmission,Kaggle Used Cars,2026-03-25_01-56,Honda,158.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+RC 350 Base,2015,24000.0,124000.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Lexus,306.0HP 3.5L V6 Cylinder Engine Gasoline Fuel,Standard,0.8
+Mazda6 Touring,2021,25900.0,19000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mazda,187.0HP 2.5L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+CLA-Class CLA 250,2014,15000.0,83315.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,208.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+S6 4.0T,2015,29950.0,74000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Audi,420.0HP 4.0L 8 Cylinder Engine Gasoline Fuel,Standard,0.8
+innova,2005,4212.0,75000.0,Gasoline,Manual,Kaggle CarDekho,2026-03-25_01-56,Ford,2.0L I4 16V GDI DOHC Turbo,Budget,0.9
+Compass High Altitude,2017,16500.0,45000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Jeep,172.0HP 2.4L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+Suburban 1500 LTZ,2015,26900.0,159000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Chevrolet,355.0HP 5.3L 8 Cylinder Engine Gasoline Fuel,Standard,0.8
+ATS 2.0L Turbo Luxury,2016,16500.0,83000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Cadillac,272.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+G80 3.3T Sport,2019,32990.0,57500.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Genesis,365.0HP 3.3L V6 Cylinder Engine Gasoline Fuel,Standard,0.8
+Accent GL,2003,2900.0,83000.0,Gasoline,Manual,Kaggle Used Cars,2026-03-25_01-56,Hyundai,104.0HP 1.6L 4 Cylinder Engine Gasoline Fuel,Budget,0.9
+Bajaj Avenger 220,2017,900.0,3500.0,Gasoline,Manual,Kaggle CarDekho,2026-03-25_01-56,Ford,2.0L I4 16V GDI DOHC Turbo,Budget,0.9
+corolla altis,2010,6300.0,80000.0,Gasoline,Automatic,Kaggle CarDekho,2026-03-25_01-56,Ford,2.0L I4 16V GDI DOHC Turbo,Budget,0.9
+Yukon SLT,2010,9500.0,194500.0,Flex Fuel,Automatic,Kaggle Used Cars,2026-03-25_01-56,GMC,320.0HP 5.3L 8 Cylinder Engine Flex Fuel Capability,Budget,0.9
+XF Premium,2011,9400.0,106000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Jaguar,385.0HP 5.0L 8 Cylinder Engine Gasoline Fuel,Budget,0.9
+XC90 T6 Momentum,2018,30500.0,62000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Volvo,316.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+Altima 2.5 SL,2012,8999.0,91545.0,Gasoline,cvt transmission,Kaggle Used Cars,2026-03-25_01-56,Nissan,175.0HP 2.5L 4 Cylinder Engine Gasoline Fuel,Budget,0.9
+Tundra Grade,2013,20800.0,92700.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Toyota,310.0HP 4.6L 8 Cylinder Engine Gasoline Fuel,Standard,0.8
+800,2003,420.0,127000.0,Gasoline,Manual,Kaggle CarDekho,2026-03-25_01-56,Ford,2.0L I4 16V GDI DOHC Turbo,Budget,0.9
+Boxster Base,2010,20900.0,64800.0,Gasoline,Manual,Kaggle Used Cars,2026-03-25_01-56,Porsche,255.0HP 2.9L Flat 6 Cylinder Engine Gasoline Fuel,Standard,0.8
+Forester 2.5i Limited,2015,16000.0,90000.0,Gasoline,cvt transmission,Kaggle Used Cars,2026-03-25_01-56,Subaru,170.0HP 2.5L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+Q7 3.0T Prestige,2018,30950.0,70773.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Audi,333.0HP 3.0L V6 Cylinder Engine Gasoline Fuel,Standard,0.8
+XTS Luxury,2013,8500.0,152000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Cadillac,304.0HP 3.6L V6 Cylinder Engine Gasoline Fuel,Budget,0.9
+F-250 XLT,2010,26095.0,52246.0,Diesel,Manual,Kaggle Used Cars,2026-03-25_01-56,Ford,6.4L V8 32V DDI OHV Twin Turbo Diesel,Standard,0.8
+Montero Limited,2004,8950.0,145000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mitsubishi,215.0HP 3.8L V6 Cylinder Engine Gasoline Fuel,Budget,0.9
+Rover Range Rover Sport HSE,2011,10000.0,105000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Land,375.0HP 5.0L 8 Cylinder Engine Gasoline Fuel,Budget,0.9
+Sequoia Limited,2011,16000.0,183000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Toyota,381.0HP 5.7L 8 Cylinder Engine Gasoline Fuel,Standard,0.8
+Wrangler Sport,1997,5500.0,131000.0,Gasoline,Manual,Kaggle Used Cars,2026-03-25_01-56,Jeep,181.0HP 4.0L Straight 6 Cylinder Engine Gasoline Fuel,Budget,0.9
+baleno,2016,7020.0,24524.0,Gasoline,Automatic,Kaggle CarDekho,2026-03-25_01-56,Ford,2.0L I4 16V GDI DOHC Turbo,Budget,0.9
+Quest SL,2011,7500.0,185000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Nissan,260.0HP 3.5L V6 Cylinder Engine Gasoline Fuel,Budget,0.9
+535 i,2008,5699.0,135000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,300.0HP 3.0L Straight 6 Cylinder Engine Gasoline Fuel,Budget,0.9
+A3 2.0T Tech Premium,2018,25000.0,49500.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Audi,220.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+GS 350 Base,2016,18000.0,128032.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Lexus,311.0HP 3.5L V6 Cylinder Engine Gasoline Fuel,Standard,0.8
+X1 xDrive28i,2020,29500.0,18200.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,228.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+C-HR LE,2021,23998.0,13180.0,Gasoline,cvt-f,Kaggle Used Cars,2026-03-25_01-56,Toyota,2.0 Liter,Standard,0.8
+Santa Fe Sport 2.0L Turbo Ultimate,2018,20000.0,71669.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Hyundai,240.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Standard,0.8
+435 i,2014,17995.0,80211.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,300.0HP 3.0L Straight 6 Cylinder Engine Gasoline Fuel,Standard,0.8
+A4 2.0T Premium quattro,2011,5500.0,181000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Audi,211.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Budget,0.9
+Trailblazer SS,2008,17000.0,161000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Chevrolet,390.0HP 6.0L 8 Cylinder Engine Gasoline Fuel,Standard,0.8
+MKZ Hybrid Base,2014,15500.0,78568.0,Hybrid,Automatic,Kaggle Used Cars,2026-03-25_01-56,Lincoln,188.0HP 2.0L 4 Cylinder Engine Gas/Electric Hybrid,Standard,0.8
+Acadia SLE-2,2015,17000.0,96000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,GMC,281.0HP 3.6L V6 Cylinder Engine Gasoline Fuel,Standard,0.8
+Grand Cherokee Laredo,2012,13000.0,166000.0,Flex Fuel,Automatic,Kaggle Used Cars,2026-03-25_01-56,Jeep,290.0HP 3.6L V6 Cylinder Engine Flex Fuel Capability,Budget,0.9
+wagon r,2013,3480.0,56879.0,Gasoline,Manual,Kaggle CarDekho,2026-03-25_01-56,Ford,2.0L I4 16V GDI DOHC Turbo,Budget,0.9
+IS 250 Base,2013,10000.0,148000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Lexus,204.0HP 2.5L V6 Cylinder Engine Gasoline Fuel,Budget,0.9
+570S Base,2017,139000.0,30200.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,McLaren,562.0HP 3.8L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Envision Essence,2021,33290.0,36544.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Buick,2.0L I4 16V GDI DOHC Turbo,Standard,0.8
+Cayenne Turbo,2004,12000.0,92500.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Porsche,450.0HP 4.5L 8 Cylinder Engine Gasoline Fuel,Budget,0.9
+335 is,2012,20995.0,86629.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,320.0HP 3.0L Straight 6 Cylinder Engine Gasoline Fuel,Standard,0.8
