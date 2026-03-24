@@ -1,0 +1,101 @@
+model,year,price,mileage,fuel_type,transmission,source,collected_at,brand,engine,auto_label,confidence
+540 i xDrive,2019,41995.0,36000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,335.0HP 3.0L Straight 6 Cylinder Engine Gasoline Fuel,Premium,0.65
+Corvette Stingray w/2LT,2022,92500.0,7900.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Chevrolet,490.0HP 6.2L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Corvette Stingray Z51,2019,63900.0,7033.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Chevrolet,460.0HP 6.2L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+AMG G 63 Base,2017,99000.0,39800.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,563.0HP 5.5L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Bronco Outer Banks Advanced,2023,57000.0,3400.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Ford,275.0HP 2.3L 4 Cylinder Engine Gasoline Fuel,Premium,0.65
+AMG GLE AMG GLE 63 S-Model 4MATIC,2016,46599.0,44000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,577.0HP 5.5L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+3500 Laramie,2014,40500.0,177000.0,Diesel,Automatic,Kaggle Used Cars,2026-03-25_01-56,RAM,385.0HP 6.7L Straight 6 Cylinder Engine Diesel Fuel,Premium,0.65
+3500 Laramie,2022,70999.0,16648.0,Diesel,Automatic,Kaggle Used Cars,2026-03-25_01-56,RAM,6.7L I6 24V DDI OHV Turbo Diesel,Luxury,0.6
+Macan Base,2022,60000.0,13000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Porsche,261.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Unknown,0.5
+Challenger R/T Scat Pack,2016,37500.0,7928.0,–,Manual,Kaggle Used Cars,2026-03-25_01-56,Dodge,–,Premium,0.65
+S-Class S 560 4MATIC,2018,47000.0,63160.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,463.0HP 4.0L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+570S Base,2017,139000.0,30200.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,McLaren,562.0HP 3.8L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Bronco Badlands,2021,51000.0,32437.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Ford,315.0HP 2.7L V6 Cylinder Engine Gasoline Fuel,Premium,0.65
+GLE 350 Base 4MATIC,2021,54599.0,15042.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,2.0L I4 16V GDI DOHC Turbo,Premium,0.65
+F-250 XLT,2019,50000.0,92671.0,Diesel,Automatic,Kaggle Used Cars,2026-03-25_01-56,Ford,450.0HP 6.7L 8 Cylinder Engine Diesel Fuel,Premium,0.65
+Boxster GTS,2016,67995.0,40350.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Porsche,330.0HP 3.4L Flat 6 Cylinder Engine Gasoline Fuel,Luxury,0.6
+X7 xDrive40i,2019,53998.0,35248.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,3.0 Liter Twin Turbo,Premium,0.65
+Tundra Platinum,2023,68500.0,8800.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Toyota,389.0HP 3.4L V6 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Model Y Performance,2022,47800.0,25250.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Tesla,455.0HP Electric Motor Electric Fuel System,Premium,0.65
+Camaro 2SS,2022,47500.0,7458.0,Gasoline,Manual,Kaggle Used Cars,2026-03-25_01-56,Chevrolet,455.0HP 6.2L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+S-Class S 580 4MATIC,2022,104999.0,7968.0,Hybrid,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,496.0HP 4.0L 8 Cylinder Engine Gasoline/Mild Electric Hybrid,Luxury,0.6
+Huracan LP580-2,2017,210000.0,22000.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Lamborghini,573.0HP 5.2L 10 Cylinder Engine Gasoline Fuel,Luxury,0.6
+GX 460 Base,2018,37300.0,64000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Lexus,301.0HP 4.6L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+R1S Adventure Package,2023,95000.0,5700.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Rivian,835.0HP Electric Motor Electric Fuel System,Luxury,0.6
+Savana 2500 Work Van,2017,38000.0,117000.0,Flex Fuel,Automatic,Kaggle Used Cars,2026-03-25_01-56,GMC,342.0HP 6.0L 8 Cylinder Engine Flex Fuel Capability,Premium,0.65
+750 i xDrive,2019,44495.0,33499.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,445.0HP 4.4L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+Metris Base,2018,44900.0,32000.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,208.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Premium,0.65
+Nautilus Reserve,2021,43860.0,17467.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Lincoln,2.0L I4 16V GDI DOHC Turbo,Premium,0.65
+Durango GT,2022,39985.0,15592.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Dodge,3.6L V6 24V MPFI DOHC,Premium,0.65
+Telluride S,2023,42500.0,6423.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Kia,291.0HP 3.8L V6 Cylinder Engine Gasoline Fuel,Premium,0.65
+M8 Competition,2022,114998.0,5018.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,4.4 Liter Twin Turbo,Luxury,0.6
+Tucson Hybrid SEL Convenience,2023,44000.0,3402.0,Hybrid,Automatic,Kaggle Used Cars,2026-03-25_01-56,Hyundai,226.0HP 1.6L 4 Cylinder Engine Gas/Electric Hybrid,Premium,0.65
+Air Grand Touring,2022,119999.0,3552.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Lucid,536.0HP Electric Motor Electric Fuel System,Luxury,0.6
+M3 Base,2012,51900.0,7982.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,414.0HP 4.0L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+Q8 55 Premium Plus,2021,61059.0,14750.0,Hybrid,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Audi,335.0HP 3.0L V6 Cylinder Engine Gasoline/Mild Electric Hybrid,Luxury,0.6
+Bentayga Onyx Edition,2018,115000.0,18500.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Bentley,600.0HP 6.0L 12 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Durango SRT 392,2022,64683.0,31917.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Dodge,475.0HP 6.4L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+1500 Rebel,2020,41900.0,63875.0,Hybrid,Automatic,Kaggle Used Cars,2026-03-25_01-56,RAM,395.0HP 5.7L 8 Cylinder Engine Gasoline/Mild Electric Hybrid,Premium,0.65
+Escalade Premium Luxury,2021,88900.0,11459.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Cadillac,420.0HP 6.2L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+X7 xDrive40i,2023,78350.0,2437.0,Hybrid,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,BMW,375.0HP 3.0L Straight 6 Cylinder Engine Gasoline/Mild Electric Hybrid,Luxury,0.6
+911 Carrera S,2010,71400.0,13850.0,Gasoline,Manual,Kaggle Used Cars,2026-03-25_01-56,Porsche,385.0HP 3.8L Flat 6 Cylinder Engine Gasoline Fuel,Luxury,0.6
+AMG GT 53 Base,2019,83000.0,35000.0,Hybrid,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,429.0HP 3.0L Straight 6 Cylinder Engine Gasoline/Mild Electric Hybrid,Luxury,0.6
+F-150 Lightning XLT,2023,89000.0,208.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Ford,563.0HP Electric Motor Electric Fuel System,Luxury,0.6
+911 Turbo S,2019,179900.0,31000.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Porsche,580.0HP 3.8L Flat 6 Cylinder Engine Gasoline Fuel,Luxury,0.6
+CX-50 2.5 Turbo Premium Package,2023,36900.0,16200.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mazda,227.0HP 2.5L 4 Cylinder Engine Gasoline Fuel,Premium,0.65
+C-Class C 300 4MATIC,2021,38500.0,19162.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,255.0HP 2.0L 4 Cylinder Engine Gasoline Fuel,Premium,0.65
+RS 7 4.0T Prestige,2016,67000.0,31500.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Audi,560.0HP 4.0L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+1500 Big Horn,2022,45861.0,19376.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,RAM,5.7L V8 16V MPFI OHV,Premium,0.65
+LYRIQ Luxury,2023,68750.0,1090.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Cadillac,500.0HP Electric Motor Electric Fuel System,Luxury,0.6
+Tahoe LT,2018,37900.0,55000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Chevrolet,355.0HP 5.3L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+Traverse Premier,2023,47000.0,11806.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Chevrolet,310.0HP 3.6L V6 Cylinder Engine Gasoline Fuel,Premium,0.65
+1500 Laramie,2022,48190.0,34121.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,RAM,5.7L V8 16V MPFI OHV,Premium,0.65
+A7 3.0T Premium Plus,2018,37000.0,45843.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Audi,340.0HP 3.0L V6 Cylinder Engine Gasoline Fuel,Premium,0.65
+F-350 Lariat,2021,73600.0,28220.0,Diesel,Automatic,Kaggle Used Cars,2026-03-25_01-56,Ford,475.0HP 6.7L 8 Cylinder Engine Diesel Fuel,Luxury,0.6
+R1S Adventure Package,2023,97500.0,250.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Rivian,835.0HP Electric Motor Electric Fuel System,Luxury,0.6
+Corvette Base,2008,35900.0,51855.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Chevrolet,430.0HP 6.2L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+Bronco Big Bend Advanced,2023,54490.0,11500.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Ford,315.0HP 2.7L V6 Cylinder Engine Gasoline Fuel,Premium,0.65
+Rover Discovery HSE,2020,46598.0,32705.0,Diesel,Automatic,Kaggle Used Cars,2026-03-25_01-56,Land,3.0 Liter,Premium,0.65
+Land Cruiser Base,2016,63500.0,61500.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Toyota,381.0HP 5.7L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+M5 Base,2023,109900.0,816.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,4.4L V8 32V GDI DOHC Twin Turbo,Luxury,0.6
+Cayman Base,2014,37000.0,52000.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Porsche,275.0HP 2.7L Flat 6 Cylinder Engine Gasoline Fuel,Premium,0.65
+Titan SV,2023,48000.0,6200.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Nissan,400.0HP 5.6L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+F-PACE S,2020,47598.0,28357.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Jaguar,3.0 Liter,Premium,0.65
+Levante GTS,2021,84645.0,19513.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Maserati,3.8L V8 32V GDI DOHC Twin Turbo,Luxury,0.6
+Wrangler Rubicon,2023,46000.0,7000.0,Hybrid,Automatic,Kaggle Used Cars,2026-03-25_01-56,Jeep,285.0HP 3.6L V6 Cylinder Engine Gasoline/Mild Electric Hybrid,Premium,0.65
+Evora 2+2,2011,51000.0,20000.0,Gasoline,Manual,Kaggle Used Cars,2026-03-25_01-56,Lotus,276.0HP 3.5L V6 Cylinder Engine Gasoline Fuel,Premium,0.65
+750 i xDrive,2019,50998.0,28744.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,4.4 Liter DOHC Twin Turbo,Premium,0.65
+C-Class C300 4MATIC,2021,38998.0,11111.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,2.0 Liter Turbo,Premium,0.65
+F-250 Platinum,2017,53000.0,22000.0,Flex Fuel,Automatic,Kaggle Used Cars,2026-03-25_01-56,Ford,385.0HP 6.2L 8 Cylinder Engine Flex Fuel Capability,Premium,0.65
+M4 Competition xDrive,2022,84995.0,15882.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,503.0HP 3.0L Straight 6 Cylinder Engine Gasoline Fuel,Luxury,0.6
+S-Class S 550 4MATIC,2016,41999.0,67280.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,449.0HP 4.7L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+911 Turbo,2021,209000.0,11938.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Porsche,572.0HP 3.8L Flat 6 Cylinder Engine Gasoline Fuel,Luxury,0.6
+1500 Classic SLT,2021,35113.0,32092.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,RAM,3.6L V6 24V MPFI DOHC,Premium,0.65
+RX 350 Base,2021,44950.0,30761.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Lexus,3.5L V6 24V PDI DOHC,Premium,0.65
+Model 3 Long Range,2021,35999.0,23749.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Tesla,Electric,Premium,0.65
+Model X P90D,2016,39500.0,91000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Tesla,691.0HP Electric Motor Electric Fuel System,Premium,0.65
+1500 Laramie,2022,51074.0,3521.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,RAM,5.7L V8 16V MPFI OHV,Premium,0.65
+AMG C 63 S,2021,75000.0,13650.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,503.0HP 4.0L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+AMG GT 53 Base,2021,87500.0,17994.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,3.0L I6 24V GDI DOHC Turbo,Luxury,0.6
+GLC 300 GLC 300,2021,38998.0,14745.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,2.0 Liter Turbo,Premium,0.65
+TLX A-Spec,2021,38781.0,16878.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Acura,2.0L I4 16V GDI DOHC Turbo,Premium,0.65
+911 GT3,2015,144940.0,23700.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Porsche,475.0HP 3.8L Flat 6 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Wrangler Unlimited Freedom Edition,2013,35000.0,54500.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Jeep,285.0HP 3.6L V6 Cylinder Engine Gasoline Fuel,Premium,0.65
+Corvette Stingray w/2LT,2020,84999.0,12500.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Chevrolet,490.0HP 6.2L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Rover Range Rover Sport HSE Dynamic,2019,76000.0,20500.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Land,380.0HP 3.0L V6 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Wrangler Unlimited Sahara,2019,44500.0,23442.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Jeep,285.0HP 3.6L V6 Cylinder Engine Gasoline Fuel,Premium,0.65
+Model S P100D,2017,36000.0,103000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Tesla,Electric Motor Electric Fuel System,Premium,0.65
+CT5-V Blackwing,2023,104900.0,2415.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Cadillac,6.2L V8 16V GDI OHV Supercharged,Luxury,0.6
+AMG C 63 Base,2017,42000.0,63000.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Mercedes-Benz,469.0HP 4.0L 8 Cylinder Engine Gasoline Fuel,Premium,0.65
+X6 xDrive40i,2021,61998.0,27654.0,Hybrid,Automatic,Kaggle Used Cars,2026-03-25_01-56,BMW,3.0 Liter Turbo,Luxury,0.6
+Q5 S line Premium,2022,40798.0,18099.0,Hybrid,Automatic,Kaggle Used Cars,2026-03-25_01-56,Audi,2.0 Liter TFSI,Premium,0.65
+Escalade ESV Sport,2021,85000.0,36500.0,Gasoline,transmission w/dual shift mode,Kaggle Used Cars,2026-03-25_01-56,Cadillac,420.0HP 6.2L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Highlander Hybrid Limited Platinum,2019,40000.0,46000.0,Hybrid,cvt transmission,Kaggle Used Cars,2026-03-25_01-56,Toyota,306.0HP 3.5L V6 Cylinder Engine Gas/Electric Hybrid,Premium,0.65
+Grand Cherokee Limited,2022,41599.0,12050.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Jeep,3.6L V6 24V MPFI DOHC,Premium,0.65
+911 Turbo S,2021,240000.0,1912.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Porsche,640.0HP 3.8L Flat 6 Cylinder Engine Gasoline Fuel,Luxury,0.6
+Nautilus Reserve,2021,44340.0,19291.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Lincoln,2.0L I4 16V GDI DOHC Turbo,Premium,0.65
+Roma Base,2022,259500.0,2250.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Ferrari,611.0HP 3.9L 8 Cylinder Engine Gasoline Fuel,Luxury,0.6
+911 Carrera,2005,49999.0,46200.0,Gasoline,Manual,Kaggle Used Cars,2026-03-25_01-56,Porsche,325.0HP 3.6L Flat 6 Cylinder Engine Gasoline Fuel,Premium,0.65
+Telluride SX,2020,36500.0,55400.0,Gasoline,Automatic,Kaggle Used Cars,2026-03-25_01-56,Kia,291.0HP 3.8L V6 Cylinder Engine Gasoline Fuel,Premium,0.65
+Sportage Plug-In Hybrid X-Line,2023,41000.0,1340.0,Plug-In Hybrid,Automatic,Kaggle Used Cars,2026-03-25_01-56,Kia,177.0HP 1.6L 4 Cylinder Engine Plug-In Electric/Gas,Premium,0.65
