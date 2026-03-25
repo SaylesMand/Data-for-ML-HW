@@ -43,3 +43,10 @@
 2. Запустите пайплайн одной командой в Gemini CLI:
    `Активируй @skills/orchestrator/SKILL.md и начни выполнение пайплайна`
 3. Следуйте инструкциям Оркестратора и подтверждайте чекпоинты в интерактивных окнах.
+
+## Видео-пример работы пайплайна
+Данные, файлы и отчеты находятся в папке [data](data/raw/car-price-prediction_2026-03-25_01-56)
+
+Описание задачи пользователем в [config.yaml](config.yaml)
+
+Ссылка на видео [Google Drive](https://drive.google.com/file/d/1eGzMP5K6rjYycQJqr09p2jUY7QGRfYCv/view?usp=sharing)
